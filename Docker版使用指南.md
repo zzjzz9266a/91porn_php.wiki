@@ -1,4 +1,4 @@
-阅读本教程前最好先看一下非docker版的[使用简介](https://github.com/zzjzz9266a/91porn_php/wiki/%E4%BD%BF%E7%94%A8%E7%AE%80%E4%BB%8B)，方便错误排查
+阅读本教程前最好先看一下aria2版本的[使用简介](https://github.com/zzjzz9266a/91porn_php/wiki/Aria2%E7%89%88%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)，方便错误排查
 
 ### 1. 首先需要把docker容器运行起来
 ```
