@@ -1,7 +1,7 @@
 
 ### 前言
 * 本教程仅适用于`macos` 或 `linux` 系统下
-* 群晖系统请参照[`Docker教程`](https://github.com/zzjzz9266a/91porn_php/wiki/Docker%E7%89%88%E7%AE%80%E6%98%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+* 群晖系统请参照[`Docker教程`](https://github.com/zzjzz9266a/91porn_php/wiki/Docker%E7%89%88%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 * `windows` 下的 `php`、`nodejs` 与 `aria2`的安装方法请自行百度，原则上讲，只要这三者正确安装，本项目就能运行。
 ### 1.安装`nodejs`与`aria2`
 `macos`下自带`php5.6`，高版本的系统自带了`php7`，所以只要正确安装`nodejs`与`aria2`即可
