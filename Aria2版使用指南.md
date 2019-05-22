@@ -23,7 +23,7 @@ aria2c --conf-path=./aria2.conf -D
 ```
 此时 `aria2` 已经在后台运行，打开 `aria2` 的[`web管理界面`](http://aria2.me/aria-ng)，连接上本机aria2服务，或者不连接也行，只不过看不到下载进度而已
 
-![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/aria2%E8%BF%9E%E6%8E%A5.jpg?Expires=1557247399&OSSAccessKeyId=TMP.AgE7zBn1vQgWKyzdg0yDawQuUTD5xlGXCK_-enlxyxkQFn7X9Rxcs6SsCaxrAAAwLAIUUP-tNrq4jOMcCyyFgZDPMHyrWpwCFDnTl0WZrmyFYMmb0nHfxmc9lqfj&Signature=kgOiscEUNxpplez859JUZhSS4II%3D)
+![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/aria2%E8%BF%9E%E6%8E%A5.jpg?v=1&Expires=1558497470&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=QbqwPElNf6gb1p58b6n4Kt9yjCQ%3D)
 
 
 ### 4.运行项目
@@ -32,11 +32,11 @@ php 91porn.php
 ```
 稍等片刻应该就可以看到视频地址已经被解析出来并提交到aria2
 
-![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557031973563.jpg?Expires=1557247655&OSSAccessKeyId=TMP.AgE7zBn1vQgWKyzdg0yDawQuUTD5xlGXCK_-enlxyxkQFn7X9Rxcs6SsCaxrAAAwLAIUUP-tNrq4jOMcCyyFgZDPMHyrWpwCFDnTl0WZrmyFYMmb0nHfxmc9lqfj&Signature=knwwwdLI%2BgODQc%2FO6bIOotNn5kA%3D)
+![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557031973563.jpg?v=2&Expires=1558497520&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=7OaC03bBG5bmMoeg%2BgHYAKj59pc%3D)
 
 这时再打开 `web管理` 的[`正在下载`](http://aria2.me/aria-ng/#!/downloading)，可以看到视频已经在下载了，并且还在源源不断的添加进来
 
-![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557244272606.jpg?Expires=1557247956&OSSAccessKeyId=TMP.AgE7zBn1vQgWKyzdg0yDawQuUTD5xlGXCK_-enlxyxkQFn7X9Rxcs6SsCaxrAAAwLAIUUP-tNrq4jOMcCyyFgZDPMHyrWpwCFDnTl0WZrmyFYMmb0nHfxmc9lqfj&Signature=2B2diSxE1Q3xA1SlRj5%2Be8W%2FEwU%3D)
+![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557244272606.jpg?v=2&Expires=1558497545&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=Cv19b4RCOQmGj6fprNhzCRwGg5I%3D)
 
 打开 `videos` 文件夹，下载完成的视频就会放在这里
 
@@ -75,6 +75,10 @@ return $data;
 ```
 再打开aria2的 [web管理界面](http://aria2.me/aria-ng/#!/settings/aria2/http-ftp-sftp)，同样把代理地址填上，注意，aria2只支持`http代理`！！！
 
-![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557245697395.jpg?Expires=1557249338&OSSAccessKeyId=TMP.AgE7zBn1vQgWKyzdg0yDawQuUTD5xlGXCK_-enlxyxkQFn7X9Rxcs6SsCaxrAAAwLAIUUP-tNrq4jOMcCyyFgZDPMHyrWpwCFDnTl0WZrmyFYMmb0nHfxmc9lqfj&Signature=nFXQish4GNV0fa7CabBablFHLHU%3D)
+![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557245697395.jpg?v=4&Expires=1558497567&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=LBZ38Td5wh1emxigNQaBM%2Bwur8I%3D)
 
 至此，所有相关配置完成，不出意外的话应该可以跑满带宽下载视频了
+
+如有问题，可以加群
+
+![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/%E5%A4%A7%E8%B4%A7%E5%8F%B8%E6%9C%BA%E8%BD%A6%E6%8A%80%E4%BA%A4%E6%B5%81%E7%BE%A4%E7%BE%A4%E4%BA%8C%E7%BB%B4%E7%A0%81.png?v=5&Expires=1558497674&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=koXzQIRfWBt1jANj845ezeLxQAQ%3D)
