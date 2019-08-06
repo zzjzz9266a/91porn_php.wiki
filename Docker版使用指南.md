@@ -5,12 +5,16 @@
 docker run -d --name 91porn \
 -p 80:80 -p 6800:6800 -p 8080:8080 \
 -v [YOUR DIRECTORY]:/root/91porn/videos \
+-e "PROXY=127.0.0.1:1087" \
 zzjzz9266a/91porn-crawler
 ```
 端口说明：
 * 80：`Web管理界面`
 * 6800：`aria2`对外接口
 * 8080：视频文件web下载（可有可无）
+
+代理：
+* PROXY：只能用http代理，且必须是宿主的ip，不能是 `127.0.0.1`
 
 ### 2. 进入容器内部运行php代码，或者用 `docker exec` 命令
 ```
