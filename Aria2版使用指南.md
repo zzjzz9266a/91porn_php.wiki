@@ -40,39 +40,48 @@ php 91porn.php
 
 打开 `videos` 文件夹，下载完成的视频就会放在这里
 
-### 5.代理
-很多时候运行崩溃：
-```
-Warning: file_get_contents(http://91porn.com/view_video.php?viewkey=ad95564d8d0c22773f01): failed to open stream: HTTP request failed!  in /Users/zhangzhijie/Desktop/temp/91porn_php/vendor/imangazaliev/didom/src/DiDom/Document.php on line 349
+### 5.配置代理
+很多时候运行崩溃，或是 `aria2` 下载速度慢甚至下载中断，绝大多数都是因为 `91porn` 网站被墙，受 `GFW` 干扰严重，挂载代理以后情况会好很多
 
-Fatal error: Uncaught RuntimeException: Could not load file http://91porn.com/view_video.php?viewkey=ad95564d8d0c22773f01 in /Users/zhangzhijie/Desktop/temp/91porn_php/vendor/imangazaliev/didom/src/DiDom/Document.php:358
-Stack trace:
-#0 /Users/zhangzhijie/Desktop/temp/91porn_php/vendor/imangazaliev/didom/src/DiDom/Document.php(241): DiDom\Document->loadFile('http://91porn.c...')
-#1 /Users/zhangzhijie/Desktop/temp/91porn_php/vendor/imangazaliev/didom/src/DiDom/Document.php(69): DiDom\Document->load('http://91porn.c...', true, 'html')
-#2 /Users/zhangzhijie/Desktop/temp/91porn_php/detailPage.php(33): DiDom\Document->__construct('http://91porn.c...', true, 'Accept-Language...')
-#3 /Users/zhangzhijie/Desktop/temp/91porn_php/91porn.php(20): singlePage('http://91porn.c...', '\xE6\x88\x91\xE5\x92\x8C\xE8\x80\x81\xE5\xA9\x86\xE7\x9A\x84...')
-#4 /Users/zhangzhijie/Desktop/temp/91porn_php/91porn.php(24): listPage()
-#5 {main}
-  thrown in /Users/zhangzhijie/Desktop/temp/91porn_php/vendor/imangazaliev/didom/src/DiDom/Document.php on line 358
-```
+所有的配置项都在 `Config.php` 文件里，根据需要自行更改：
 
-或是 `aria2` 下载速度慢甚至下载中断，绝大多数都是因为 `91porn` 网站被墙，受 `GFW` 干扰严重，挂载代理以后情况会好很多
+#### 91的主站地址：  
 
-打开 `detailPage.php`文件第47行，把相应的代理地址填写上，此处使用`socks5`或者`http`代理均可，而且mac下的ss自带了http代理中转
 ``` php
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, $url);
-curl_setopt($ch, CURLOPT_TIMEOUT,300);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-
-curl_setopt($ch, CURLOPT_PROXY, 'http://127.0.0.1:1087');	//代理地址
-// curl_setopt($ch, CURLOPT_PROXY, 'socks5://127.0.0.1:1086');	//代理地址
-
-$data = curl_exec($ch);
-curl_close($ch);
-return $data;
+static $url = '91porn.com';
+// static $url = '627.workarea7.live';  //免翻墙地址
+// static $url = 'e528.mbaudet.cl';
 ```
+**使用免翻墙地址可杜绝大多数报错情况**  
+**使用免翻墙地址可杜绝大多数报错情况**  
+**使用免翻墙地址可杜绝大多数报错情况**
+
+#### 视频存放路径，默认放在项目的`videos`文件夹下
+``` php
+static $path = __DIR__.'/videos';
+// static $path = '/Users/ooxx/Downloads/videos';
+```
+
+#### 代理（**推荐**），可支持`http`代理或`socks5`代理
+``` php
+// static $proxy = 'http://127.0.0.1:1087';
+// static $proxy = 'socks5://127.0.0.1:1086';
+```
+
+#### 运行91all.php需要下载的列表地址以及页码数(只需要提取 "?" 以后的内容)
+``` php
+static $all_lists = [
+  'category=top&viewtype=basic' => [1, 10],     //本月最热
+  'category=mf&viewtype=basic' => [1, 5],       //收藏最多
+  'category=md&viewtype=basic' => 4,            //收藏最多
+];
+```
+
+#### 内存限制，越大越好
+``` php
+static $memory_limit = '512M';
+```
+
 再打开aria2的 [web管理界面](http://aria2.me/aria-ng/#!/settings/aria2/http-ftp-sftp)，同样把代理地址填上，注意，aria2只支持`http代理`！！！
 
 ![](https://zzjtemp.oss-cn-beijing.aliyuncs.com/1557245697395.jpg?v=4&Expires=1558497567&OSSAccessKeyId=TMP.AgGPwASm1-bpl4bX7Za58nzk8RGLB4-5AdnKPDXrDa161ng0XZoyqZJHQ7qaMC4CFQCoFMt-Epqoob1XhXW4zZPk7gpI3AIVAKIqgSyl8uq_Tq4HDsU1oT_n56c_&Signature=LBZ38Td5wh1emxigNQaBM%2Bwur8I%3D)
